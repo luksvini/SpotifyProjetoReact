@@ -6,11 +6,14 @@ Este projeto é uma aplicação web que permite aos usuários explorar artistas 
 
 ## Funcionalidades 🛠️
 
-- 🎶 Listagem de músicas disponíveis.
-- 🎤 Exibição de artistas.
-- ▶️ Player de música com controles de reprodução e volume.
-- 📱 Interface responsiva.
+- 🎶 Listagem de músicas e de artistas (resumo na tela inicial e lista completa em "Mostrar tudo").
+- 🎤 Página do artista com as músicas mais populares ("Ver mais" para carregar outras).
+- ▶️ Player com play/pause, barra de progresso clicável, volume, repetir faixa e faixa anterior/seguinte.
+- ⏭️ Ao terminar uma música, toca automaticamente a próxima do mesmo artista.
+- 🔗 O nome do artista no player leva direto ao perfil dele.
+- 🖼️ Imagens padronizadas (mesmo tamanho e recorte).
 - ⏳ Estados de carregando e erro (com botão "Tentar de novo") e páginas de "não encontrado".
+- 📱 Interface responsiva.
 
 ## Tecnologias Utilizadas ⚙️
 
@@ -23,17 +26,14 @@ Este projeto é uma aplicação web que permite aos usuários explorar artistas 
 
 ## Capturas de Tela 📸
 
-### Tela Inicial
-![Tela Inicial](https://github.com/user-attachments/assets/16c7cd84-fd14-43f2-b49e-6abfc5d8c362)
+### Tela inicial (artistas e músicas populares)
+![Tela inicial](docs/home.jpg)
 
-### Lista de Músicas
-![Lista de Músicas](https://github.com/user-attachments/assets/5a845d57-695a-47c0-9c28-7dde15364319)
+### Página do artista
+![Página do artista](docs/artista.jpg)
 
-### Player de Música
-![Player de Música](https://github.com/user-attachments/assets/ca9a8a19-f16d-49f6-908b-f34620e2b5b6)
-
-### Lista de Artistas
-![Lista de Artistas](https://github.com/user-attachments/assets/e73fdc53-7e98-4c64-a1d5-7f025528d5f7)
+### Player de música
+![Player de música](docs/player.jpg)
 
 ## Endpoints da API 🌐
 
