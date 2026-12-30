@@ -1,10 +1,13 @@
 import React from "react";
 import ItemList from "./ItemList";
-import { artistArray } from "../assets/database/artists";
-import { songsArray } from "../assets/database/songs";
+import { useData } from "../data/DataContext";
+import DataStatus from "./DataStatus";
 
 const Main = ({type}) => {
+  const { artistArray, songsArray } = useData();
+
   return (
+    <DataStatus>
     <div className="main">
       {/* Item List de Artistas */}
       {type ==='artists' || type === undefined ? (
@@ -35,6 +38,7 @@ const Main = ({type}) => {
         
       
     </div>
+    </DataStatus>
   );
 };
 
