@@ -23,6 +23,13 @@ const SongContent = () => {
     (currentSongObj) => currentSongObj.artist === artist
   );
 
+  // Próxima faixa do mesmo artista (volta para a primeira depois da última)
+  const currentIndex = songsArrayFromArtist.findIndex(
+    (currentSongObj) => currentSongObj._id === id
+  );
+  const nextSongId =
+    songsArrayFromArtist[(currentIndex + 1) % songsArrayFromArtist.length]._id;
+
   const randomIdFromArtist = pickRandomId(songsArrayFromArtist);
   const randomId2FromArtist = pickRandomId(songsArrayFromArtist);
 
@@ -51,10 +58,12 @@ const SongContent = () => {
         
 
       <Player
+      key={id}
       duration={duration}
       randomIdFromArtist ={randomIdFromArtist}
       randomId2FromArtist ={randomId2FromArtist}
       audio ={audio}
+      nextSongId={nextSongId}
      
         
       />
