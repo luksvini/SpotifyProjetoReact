@@ -1,7 +1,7 @@
 import React from 'react'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCirclePlay, faBackwardStep, faForwardStep, faCirclePause, faRepeat } from "@fortawesome/free-solid-svg-icons";
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {useRef, useState, useEffect} from "react"
 import VolumeControl from './VolumeControl';
 
@@ -21,9 +21,12 @@ const timeInSeconds = (timeString) => {
   return seconds + minutes * 60
 }
 
-const Player = ({duration, randomIdFromArtist, randomId2FromArtist, audio
+const Player = ({duration, randomIdFromArtist, randomId2FromArtist, audio, nextSongId
 
 }) => {
+
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const audioPlayer = useRef();
   const progressBar = useRef();
@@ -60,11 +63,30 @@ const Player = ({duration, randomIdFromArtist, randomId2FromArtist, audio
     setIsRepeat(!isRepeat)
   }
 
+  // Ao terminar, vai para a próxima faixa do artista e já começa a tocar
   const handleSongEnd = () =>{
-
-     <Link to ={`/song/${randomIdFromArtist}`} />
+    setIsPlaying(false)
+    if (nextSongId) {
+      navigate(`/song/${nextSongId}`, { state: { autoPlay: true } })
+    }
   }
-  
+
+  // Quando a faixa muda (mesmo componente, novo áudio): zera o player e,
+  // se viemos do fim da faixa anterior, toca automaticamente
+  useEffect(() => {
+    setCurrentTime(formatTime(0))
+    setProgress(0)
+
+    const audioElement = audioPlayer.current
+    if (location.state?.autoPlay && audioElement) {
+      audioElement.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false))
+    } else {
+      setIsPlaying(false)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audio])
 
   useEffect(() => {
     const updateTime = () => {
@@ -137,6 +159,8 @@ const Player = ({duration, randomIdFromArtist, randomId2FromArtist, audio
         <audio
         ref={audioPlayer}
         src={audio}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
         onEnded = {() =>{
           if(isRepeat){
             audioPlayer.current.currentTime = 0;
