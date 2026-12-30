@@ -3,31 +3,27 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
 import { Link, useParams } from "react-router-dom";
 import SongList from "../components/SongList";
-import { artistArray } from "../assets/database/artists";
-import { songsArray } from "../assets/database/songs";
+import { useData } from "../data/DataContext";
+import DataStatus from "../components/DataStatus";
+import NotFound from "../components/NotFound";
 
-const Artist = () => {
+const ArtistContent = () => {
   const { id } = useParams();
-  // console.log(useParams());
+  const { artistArray, songsArray } = useData();
 
-  const { name, banner } = artistArray.filter(
-    (currentArtistObj) => currentArtistObj._id === id
-  )[0];
+  const artist = artistArray.find((currentArtistObj) => currentArtistObj._id === id);
+
+  if (!artist) return <NotFound text="Artista não encontrado." />;
+
+  const { name, banner } = artist;
 
   const songsArrayFromArtist = songsArray.filter(
     (currentSongObj) => currentSongObj.artist === name
   );
 
-  const randomIndex = Math.floor(
-    Math.random() * (songsArrayFromArtist.length - 1)
-  );
-  const randomIdFromArtist = songsArrayFromArtist[randomIndex]._id;
-
-  // console.log(randomIdFromArtist);
-  // console.log(Math.floor(Math.random() * (songsArrayFromArtist.length - 1)));
-  // console.log("Tamanho do Array:" + songsArrayFromArtist.length);
-
-  // console.log(songsArrayFromArtist);
+  const randomIdFromArtist = songsArrayFromArtist.length
+    ? songsArrayFromArtist[Math.floor(Math.random() * songsArrayFromArtist.length)]._id
+    : null;
 
   return (
     <div className="artist">
@@ -46,14 +42,22 @@ const Artist = () => {
         <SongList songsArray={songsArrayFromArtist} />
       </div>
 
-      <Link to={`/song/${randomIdFromArtist}`}>
-        <FontAwesomeIcon
-          className="single-item__icon single-item__icon--artist"
-          icon={faCirclePlay}
-        />
-      </Link>
+      {randomIdFromArtist && (
+        <Link to={`/song/${randomIdFromArtist}`}>
+          <FontAwesomeIcon
+            className="single-item__icon single-item__icon--artist"
+            icon={faCirclePlay}
+          />
+        </Link>
+      )}
     </div>
   );
 };
+
+const Artist = () => (
+  <DataStatus>
+    <ArtistContent />
+  </DataStatus>
+);
 
 export default Artist;

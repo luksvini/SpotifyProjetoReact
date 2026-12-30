@@ -548,3 +548,18 @@ img {
 .player__icon--repeat.active {
   color: var(--green-400); /* Cor verde quando ativo */
 }
+.data-status {
+  padding: 48px 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.data-status button {
+  margin-top: 16px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #1ed760;
+  font-weight: 700;
+  cursor: pointer;
+}

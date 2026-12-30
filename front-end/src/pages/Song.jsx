@@ -1,42 +1,30 @@
 import React from "react";
 import Player from "../components/Player";
 import { Link, useParams } from "react-router-dom";
-import { songsArray } from "../assets/database/songs";
-import { artistArray } from "../assets/database/artists";
+import { useData } from "../data/DataContext";
+import DataStatus from "../components/DataStatus";
+import NotFound from "../components/NotFound";
 
-const Song = () => {
+const pickRandomId = (list) => list[Math.floor(Math.random() * list.length)]._id;
 
-  const {id} = useParams();
+const SongContent = () => {
+  const { id } = useParams();
+  const { songsArray, artistArray } = useData();
 
-  console.log(useParams())
+  const song = songsArray.find((currentSongObj) => currentSongObj._id === id);
 
-  
-  const {image, name, duration, artist, audio} = songsArray.filter(
-    (currentSongObj) => currentSongObj._id ==  id)
-    [0];
-    
-    const artistObj = artistArray.filter(  
-      (currentArtistObj) => currentArtistObj.name === artist
-    ) [0];
-    
+  if (!song) return <NotFound text="Música não encontrada." />;
 
-    const songsArrayFromArtist = songsArray.filter(
-        (currentSongObj) => currentSongObj.artist === artist
-      );
+  const { image, name, duration, artist, audio } = song;
 
+  const artistObj = artistArray.find((currentArtistObj) => currentArtistObj.name === artist);
 
+  const songsArrayFromArtist = songsArray.filter(
+    (currentSongObj) => currentSongObj.artist === artist
+  );
 
-    const randomIndex = Math.floor(
-      Math.random() * (songsArrayFromArtist.length - 1)
-    );
-
-    const randomIndex2 = Math.floor(
-      Math.random() * (songsArrayFromArtist.length - 1)
-    );
-  
-  
-    const randomIdFromArtist = songsArrayFromArtist[randomIndex]._id;
-    const randomId2FromArtist = songsArrayFromArtist[randomIndex2]._id;
+  const randomIdFromArtist = pickRandomId(songsArrayFromArtist);
+  const randomId2FromArtist = pickRandomId(songsArrayFromArtist);
 
   return(
 
@@ -51,7 +39,7 @@ const Song = () => {
     
     <div className="song__bar">
       
-      <Link  to={`/artist/${artistObj._id}`} className="song__artist-image">
+      <Link  to={artistObj ? `/artist/${artistObj._id}` : "/artists"} className="song__artist-image">
         <img
         width={75}
         height={75}
@@ -81,5 +69,11 @@ const Song = () => {
   } 
 
 
+
+const Song = () => (
+  <DataStatus>
+    <SongContent />
+  </DataStatus>
+);
 
 export default Song;

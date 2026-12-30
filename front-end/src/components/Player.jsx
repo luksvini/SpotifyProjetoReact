@@ -4,7 +4,6 @@ import { faCirclePlay, faBackwardStep, faForwardStep, faCirclePause, faRepeat } 
 import { Link } from 'react-router-dom';
 import {useRef, useState, useEffect} from "react"
 import VolumeControl from './VolumeControl';
-import { songsArray } from '../../api/api';
 
 
 const formatTime = (timeInSeconds) =>{
