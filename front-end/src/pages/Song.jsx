@@ -60,7 +60,15 @@ const SongContent = () => {
       />
        <div >
        <p className="song__name">{name}</p>
-       <p>{artist}</p>
+       <p>
+         {artistObj ? (
+           <Link to={`/artist/${artistObj._id}`} className="song__artist-link">
+             {artist}
+           </Link>
+         ) : (
+           artist
+         )}
+       </p>
       </div>
     </div>
     </div>
