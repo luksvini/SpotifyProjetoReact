@@ -4,7 +4,7 @@
 // (placeholders), mas as músicas deles são de:
 //   "Tupac"        -> Nattan
 //   "Linkin Park"  -> Murilo Huff
-//   "Neymar"       -> FutParódias (paródias de futebol)
+// (o artista "Neymar" fica como está, de propósito)
 //
 // Uso (dentro de back-end/, com MONGODB_URI no .env):
 //   node scripts/corrigir-artistas.js           # só mostra o que seria feito
@@ -18,7 +18,6 @@ const APPLY = process.argv.includes("--apply")
 const RENAMES = [
   { de: "Tupac", para: "Nattan" },
   { de: "Linkin Park", para: "Murilo Huff" },
-  { de: "Neymar", para: "FutParódias" },
 ]
 
 const artists = db.collection("artists")
@@ -42,14 +41,6 @@ for (const { de, para } of RENAMES) {
     await artists.updateOne({ _id: artist._id }, { $set: { name: para, image, banner: image } })
     await songs.updateMany({ artist: de }, { $set: { artist: para } })
   }
-}
-
-// Uma capa de música do FutParódias estava quebrada: usa a de outra música do mesmo artista
-const quebrada = await songs.findOne({ name: "DESCE PRO PLAY = MESSI COM NEY (PA PA PA)" })
-const reserva = await songs.findOne({ name: "RAP DO NEYMAR" })
-if (quebrada && reserva && quebrada.image !== reserva.image) {
-  console.log(`- capa quebrada de "${quebrada.name}" -> capa de "${reserva.name}"`)
-  if (APPLY) await songs.updateOne({ _id: quebrada._id }, { $set: { image: reserva.image } })
 }
 
 console.log(APPLY ? "\nPronto: mudanças aplicadas." : "\nNada foi alterado. Rode com --apply para aplicar.")

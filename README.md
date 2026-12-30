@@ -75,7 +75,7 @@ Para gerar o build servido pelo back-end: `npm run build` na raiz do projeto (a 
 
 ## Correção dos dados (script único) 🧹
 
-Alguns artistas do banco foram cadastrados com nome e foto de outros (Tupac, Linkin Park e Neymar), mas as músicas são de Nattan, Murilo Huff e FutParódias. O script abaixo renomeia os artistas, atualiza as músicas e troca as fotos pela capa da primeira música. Rode dentro de `back-end/` com o `.env` preenchido:
+Dois artistas do banco foram cadastrados com nome e foto de outros (Tupac e Linkin Park), mas as músicas são de Nattan e Murilo Huff. O script abaixo renomeia os artistas, atualiza as músicas e troca as fotos pela capa da primeira música. Rode dentro de `back-end/` com o `.env` preenchido:
 
 ```bash
 node scripts/corrigir-artistas.js           # só mostra o que seria feito
