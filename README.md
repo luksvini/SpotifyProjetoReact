@@ -72,3 +72,14 @@ Para gerar o build servido pelo back-end: `npm run build` na raiz do projeto (a 
 | `MONGODB_URI` | back-end (`.env` ou painel do Render) | String de conexão do MongoDB Atlas, no formato `mongodb+srv://USUARIO:SENHA@CLUSTER.mongodb.net/`. Nunca vai para o GitHub. |
 | `PORT` | back-end (opcional) | Porta do servidor. O Render define sozinho; localmente usa 3000. |
 | `VITE_API_URL` | front-end (opcional) | URL de outra API. Se não definida, usa `/api` no mesmo servidor. |
+
+## Correção dos dados (script único) 🧹
+
+Alguns artistas do banco foram cadastrados com nome e foto de outros (Tupac, Linkin Park e Neymar), mas as músicas são de Nattan, Murilo Huff e FutParódias. O script abaixo renomeia os artistas, atualiza as músicas e troca as fotos pela capa da primeira música. Rode dentro de `back-end/` com o `.env` preenchido:
+
+```bash
+node scripts/corrigir-artistas.js           # só mostra o que seria feito
+node scripts/corrigir-artistas.js --apply   # aplica
+```
+
+É seguro rodar mais de uma vez.
