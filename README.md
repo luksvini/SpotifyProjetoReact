@@ -42,3 +42,10 @@ Este projeto é uma aplicação web que permite aos usuários explorar artistas 
 - **Rota:** `GET /api/songs`
 - **Resposta:** Lista de músicas cadastradas no banco de dados.
 
+
+## Configuração do banco (MongoDB) 🔐
+
+A string de conexão não fica mais no código. Defina a variável de ambiente `MONGODB_URI`:
+
+- Localmente: em `back-end/`, copie `.env.example` para `.env` e preencha.
+- No Render: em *Environment*, crie a variável `MONGODB_URI` com a string de conexão do seu cluster.

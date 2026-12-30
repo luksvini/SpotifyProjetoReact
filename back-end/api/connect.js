@@ -2,8 +2,16 @@
 // await, async
 // Fullfilled
 import {MongoClient} from "mongodb"
+import dotenv from "dotenv"
 
-const URI ="mongodb+srv://davairineu90:ZQ55AHwG9KVmsVru@cluster0.igsrs.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+// A string de conexão fica fora do código (variável de ambiente MONGODB_URI)
+dotenv.config()
+
+const URI = process.env.MONGODB_URI
+
+if (!URI) {
+  throw new Error("Defina a variável de ambiente MONGODB_URI (veja o arquivo .env.example)")
+}
 
 
 
